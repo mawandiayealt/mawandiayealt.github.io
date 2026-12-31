@@ -121,13 +121,22 @@ header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;ba
 .podcast-titre{font-size:13.5px;font-weight:700;color:var(--texte);margin-bottom:3px;}
 .podcast-meta{font-size:12px;color:var(--gris);}
 
-/* CONTACT */
-.contact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;max-width:800px;margin:1.5rem auto 0;}
-.contact-card{background:rgba(245,232,211,.08);border:1px solid rgba(217,119,43,.2);border-radius:12px;padding:1.25rem;text-align:center;}
-.contact-icon{font-size:28px;margin-bottom:8px;}
-.contact-titre{font-size:13px;font-weight:700;color:var(--beige-fond);margin-bottom:4px;}
-.contact-val{font-size:12px;color:rgba(245,232,211,.65);}
-.contact-val a{color:var(--or);text-decoration:none;}
+/* CONTACT — canaux très visibles et accessibles */
+.contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;max-width:1000px;margin:2rem auto 0;}
+.contact-card{background:#fffdf7;border:2px solid rgba(217,119,43,.28);border-radius:16px;padding:1.5rem 1.1rem;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.65rem;min-height:190px;text-decoration:none;box-shadow:0 5px 18px rgba(26,26,24,.07);transition:transform .2s,box-shadow .2s,border-color .2s;}
+a.contact-card:hover{transform:translateY(-3px);box-shadow:0 9px 24px rgba(26,26,24,.12);border-color:var(--or);}
+.contact-card.whatsapp{background:#e9f7e9;border-color:#25a85a;}
+.contact-icon{font-size:38px;line-height:1;margin-bottom:.2rem;}
+.contact-titre{font-size:22px;font-weight:800;color:var(--vert);margin:0;line-height:1.2;}
+.contact-val{font-size:15px;font-weight:600;color:#514b40;overflow-wrap:anywhere;}
+.contact-action{display:inline-flex;align-items:center;justify-content:center;background:var(--vert);color:#fff;border-radius:8px;padding:11px 20px;margin-top:.35rem;font-size:15px;font-weight:800;letter-spacing:.01em;}
+.contact-card.whatsapp .contact-action{background:#168b48;}
+.contact-card.email .contact-action{background:#a65d18;}
+.contact-card.linkedin .contact-action{background:#0a66c2;}
+.contact-card.location{background:#f5f1e8;border-style:dashed;box-shadow:none;}
+.contact-card.location .contact-titre{font-size:20px;}
+@media(max-width:768px){.contact-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:520px){.contact-grid{grid-template-columns:1fr;max-width:420px;}.contact-card{min-height:165px;padding:1.25rem;}.contact-titre{font-size:24px;}.contact-val{font-size:16px;}}
 
 footer{background:#1A1A18;color:rgba(245,232,211,.5);padding:1.5rem 2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;}
 .footer-links{display:flex;gap:18px;flex-wrap:wrap;}
@@ -442,22 +451,25 @@ footer a:hover{color:var(--or);}
   <div class="sec-titre">Travaillons ensemble</div>
   <div class="sec-sous">Choisissez le canal qui vous convient</div>
   <div class="contact-grid">
-    <div class="contact-card" style="background:rgba(37,211,102,.12);border-color:rgba(37,211,102,.3);">
+    <a class="contact-card whatsapp" href="https://wa.me/221777464344" target="_blank" rel="noopener noreferrer" aria-label="Contacter Mawa Ndiaye sur WhatsApp">
       <div class="contact-icon">📱</div>
       <div class="contact-titre">WhatsApp</div>
-      <div class="contact-val"><a href="https://wa.me/221777464344" target="_blank">+221 77 746 43 44</a></div>
-    </div>
-    <div class="contact-card">
+      <div class="contact-val">+221 77 746 43 44</div>
+      <span class="contact-action">ÉCRIRE SUR WHATSAPP</span>
+    </a>
+    <a class="contact-card email" href="mailto:marketermanager@gmail.com" aria-label="Envoyer un email à Mawa Ndiaye">
       <div class="contact-icon">📩</div>
       <div class="contact-titre">Email</div>
-      <div class="contact-val"><a href="mailto:marketermanager@gmail.com">marketermanager@gmail.com</a></div>
-    </div>
-    <div class="contact-card">
+      <div class="contact-val">marketermanager@gmail.com</div>
+      <span class="contact-action">ENVOYER UN EMAIL</span>
+    </a>
+    <a class="contact-card linkedin" href="https://www.linkedin.com/in/mawandiaye/" target="_blank" rel="noopener noreferrer" aria-label="Retrouver Mawa Ndiaye sur LinkedIn">
       <div class="contact-icon">💼</div>
       <div class="contact-titre">LinkedIn</div>
-      <div class="contact-val"><a href="https://www.linkedin.com/in/mawandiaye/" target="_blank">linkedin.com/in/mawandiaye</a></div>
-    </div>
-    <div class="contact-card">
+      <div class="contact-val">linkedin.com/in/mawandiaye</div>
+      <span class="contact-action">VISITER LE PROFIL</span>
+    </a>
+    <div class="contact-card location">
       <div class="contact-icon">📍</div>
       <div class="contact-titre">Localisation</div>
       <div class="contact-val">Dakar, Sénégal</div>
