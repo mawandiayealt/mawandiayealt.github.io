@@ -164,6 +164,17 @@ footer a:hover{color:var(--or);}
 @media(max-width:480px){
   .nav .nav-hide{display:none;}
 }
+
+/* PARTAGE */
+.share-section{background:#fffdf7;border-top:1px solid var(--bordure);border-bottom:1px solid var(--bordure);padding:1.6rem 1.25rem;text-align:center;}
+.share-title{font-family:'Playfair Display',serif;font-size:22px;color:var(--vert);font-weight:700;margin-bottom:.35rem;}
+.share-subtitle{font-size:13px;color:var(--gris);margin-bottom:1rem;}
+.share-actions{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;}
+.share-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 17px;border:0;border-radius:8px;color:#fff;text-decoration:none;font:700 14px 'Lato',sans-serif;cursor:pointer;transition:transform .2s,filter .2s;}
+.share-btn:hover{transform:translateY(-2px);filter:brightness(.94);}
+.share-facebook{background:#1877F2}.share-linkedin{background:#0A66C2}.share-whatsapp{background:#168B48}.share-copy{background:var(--vert)}.share-native{background:#555b63}
+.share-feedback{font-size:12px;color:var(--vert);margin-top:.65rem;min-height:1.2em}
+@media(max-width:480px){.share-btn{flex:1 1 42%;padding:11px 10px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -494,7 +505,34 @@ footer a:hover{color:var(--or);}
   </div>
 </div>
 
-<footer>
+
+<!-- PARTAGE DU SITE -->
+<section class="share-section" aria-label="Partager le site de Mawa Ndiaye">
+  <div class="share-title">Faites connaître Mawa Ndiaye</div>
+  <p class="share-subtitle">Partagez ce site avec votre réseau.</p>
+  <div class="share-actions">
+    <a class="share-btn share-facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmawandiayealt.github.io%2F" target="_blank" rel="noopener noreferrer" aria-label="Partager sur Facebook">Partager sur Facebook</a>
+    <a class="share-btn share-linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmawandiayealt.github.io%2F" target="_blank" rel="noopener noreferrer" aria-label="Partager sur LinkedIn">Partager sur LinkedIn</a>
+    <a class="share-btn share-whatsapp" href="https://wa.me/?text=https%3A%2F%2Fmawandiayealt.github.io%2F" target="_blank" rel="noopener noreferrer" aria-label="Partager sur WhatsApp">Partager sur WhatsApp</a>
+    <button class="share-btn share-copy" type="button" id="copySiteLink">Copier le lien</button>
+    <button class="share-btn share-native" type="button" id="nativeSiteShare" hidden>Autres options</button>
+  </div>
+  <p class="share-feedback" id="shareFeedback" role="status" aria-live="polite"></p>
+</section>
+<script>
+(function(){
+  var url='https://mawandiayealt.github.io/';
+  var copyButton=document.getElementById('copySiteLink');
+  var nativeButton=document.getElementById('nativeSiteShare');
+  var feedback=document.getElementById('shareFeedback');
+  if(navigator.share){nativeButton.hidden=false;nativeButton.addEventListener('click',function(){navigator.share({title:document.title,text:'Découvrez le site de Mawa Ndiaye',url:url}).catch(function(){});});}
+  copyButton.addEventListener('click',function(){
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(url).then(function(){feedback.textContent='Lien copié. Vous pouvez le coller dans votre publication ou message.';}).catch(function(){feedback.textContent='Copiez cette adresse : '+url;});}
+    else{feedback.textContent='Copiez cette adresse : '+url;}
+  });
+})();
+</script>
+\n<footer>
   <span>© 2026 Mawa Ndiaye — Marketing &amp; Management</span>
   <div class="footer-links">
     <a href="https://mawandiayealt.github.io/mawa-ndiaye-/" target="_blank">Livres</a>
