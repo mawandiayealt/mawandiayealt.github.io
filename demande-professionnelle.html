@@ -84,7 +84,14 @@ data.get('message'),
 params.set('body',body);
 window.dataLayer=window.dataLayer||[];
 window.dataLayer.push({event:'commercial_form_submit_intent',event_category:'lead_generation',form_name:'demande_professionnelle',request_type:data.get('type'),utm_source:attribution.source,utm_medium:attribution.medium,utm_campaign:attribution.campaign});
-window.location.href='mailto:mawasschoolrelationclient@gmail.com?'+params.toString();
+var mailto='mailto:mawasschoolrelationclient@gmail.com?'+params.toString();
+var emailLink=document.getElementById('emailSend');
+var whatsappLink=document.getElementById('whatsappSend');
+emailLink.href=mailto;
+whatsappLink.href='https://wa.me/221777464344?text='+encodeURIComponent(body);
+form.querySelector('button[type="submit"]').hidden=true;
+document.getElementById('sendOptions').hidden=false;
+document.getElementById('sendOptions').scrollIntoView({behavior:'smooth',block:'center'});
 });
 })();
 </script>
