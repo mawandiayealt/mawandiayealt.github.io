@@ -14,7 +14,7 @@
 
     var eventName = "";
     var category = "";
-    if (url.hostname === "amazon.com" || /(^|\\.)amazon\\./i.test(url.hostname)) {
+    if (url.hostname === "amazon.com" || /(^|\.)amazon\./i.test(url.hostname)) {
       eventName = "amazon_outbound_click";
       category = "book_discovery";
     } else if (url.hostname === "wa.me" || url.hostname.indexOf("whatsapp.com") !== -1) {
