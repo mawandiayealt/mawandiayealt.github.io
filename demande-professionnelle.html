@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demande professionnelle | Mawa Ndiaye</title>
+<meta name="description" content="Présentez votre demande de conseil, formation, étude de marché, intervention ou partenariat à Mawa Ndiaye.">
+<link rel="canonical" href="https://mawandiayealt.github.io/demande-professionnelle.html">
+<meta name="robots" content="index,follow">
+<style>
+:root{--green:#0F4C3A;--orange:#D9772B;--cream:#FAF4EB;--ink:#2C2C2C;--line:#E0D5C0}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 Arial,sans-serif}
+header{background:var(--green);padding:18px 5%;color:#fff}header a{color:#fff;text-decoration:none;font-weight:700}
+main{max-width:820px;margin:42px auto;padding:0 20px 50px}.eyebrow{color:var(--orange);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:12px}
+h1{color:var(--green);font-size:clamp(28px,5vw,42px);line-height:1.15;margin:8px 0 12px}
+.intro{color:#555;margin-bottom:28px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(18px,4vw,34px);box-shadow:0 8px 28px #0f4c3a0d}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:15px}.wide{grid-column:1/-1}
+label{font-weight:700;font-size:14px;color:var(--green)}input,select,textarea{width:100%;border:1px solid #cfc7b8;border-radius:7px;padding:12px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:150px;resize:vertical}
+small,.note{font-size:12px;color:#68645c}.consent{display:flex;align-items:flex-start;gap:10px;margin:12px 0 18px}.consent input{width:auto;margin-top:5px}
+button{border:0;border-radius:7px;background:var(--green);color:white;padding:13px 20px;font-size:15px;font-weight:700;cursor:pointer}button:hover{background:#1A6B52}
+.notice{background:#f8f0e3;border-left:4px solid var(--orange);padding:12px 15px;margin-top:18px;font-size:13px}
+.back{display:inline-block;margin-top:20px;color:var(--green);font-weight:700}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><a href="/">← Mawa Ndiaye</a></header>
+<main>
+<div class="eyebrow">Entreprises · Institutions · Partenaires</div>
+<h1>Présentez votre demande professionnelle</h1>
+<p class="intro">Conseil, formation, étude de marché, intervention ou partenariat : donnez-nous quelques éléments pour comprendre votre besoin et orienter le premier échange.</p>
+<section class="panel">
+<form id="businessRequest">
+<div class="grid">
+<div class="field"><label for="name">Nom et prénom *</label><input id="name" name="name" autocomplete="name" required></div>
+<div class="field"><label for="email">Adresse e-mail professionnelle *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+<div class="field"><label for="organization">Organisation</label><input id="organization" name="organization" autocomplete="organization"></div>
+<div class="field"><label for="country">Pays</label><input id="country" name="country" autocomplete="country-name"></div>
+<div class="field wide"><label for="type">Nature de la demande *</label><select id="type" name="type" required><option value="">Sélectionner</option><option>Conseil / accompagnement</option><option>Formation / séminaire</option><option>Étude de marché / étude marketing</option><option>Conférence / intervention</option><option>Partenariat</option><option>Autre demande professionnelle</option></select></div>
+<div class="field wide"><label for="message">Votre besoin et le contexte *</label><textarea id="message" name="message" required minlength="20" placeholder="Présentez brièvement votre organisation, votre objectif et les résultats attendus."></textarea><small>Évitez de transmettre des informations confidentielles à ce stade.</small></div>
+</div>
+<label class="consent"><input type="checkbox" id="consent" required><span>J'accepte que les informations saisies soient utilisées pour répondre à ma demande professionnelle. *</span></label>
+<button type="submit">Préparer l'envoi de ma demande →</button>
+<p class="note">Les champs marqués d'un * sont obligatoires.</p>
+<div class="notice" role="note">À cette étape, le bouton prépare un e-mail adressé à mawasschoolrelationclient@gmail.com dans votre application de messagerie. L'envoi n'est effectif qu'après validation dans cette application. Aucun stockage automatique côté site n'est encore activé.</div>
+</form>
+</section>
+<a class="back" href="/#contact">Retour aux contacts</a>
+</main>
+<script>
+(function(){
+var form=document.getElementById('businessRequest');
+form.addEventListener('submit',function(e){
+e.preventDefault();
+if(!form.reportValidity())return;
+var data=new FormData(form);
+var params=new URLSearchParams();
+params.set('subject','Demande professionnelle - '+data.get('type'));
+var body=[
+'Nouvelle demande professionnelle depuis le site Mawa Ndiaye',
+'',
+'Nom : '+data.get('name'),
+'E-mail : '+data.get('email'),
+'Organisation : '+(data.get('organization')||'Non précisée'),
+'Pays : '+(data.get('country')||'Non précisé'),
+'Type de demande : '+data.get('type'),
+'',
+'Message :',
+data.get('message'),
+'',
+'Page d’origine : '+window.location.href,
+'Référent : '+(document.referrer||'Accès direct'),
+'Consentement : donné via le formulaire'
+].join('\n');
+params.set('body',body);
+window.dataLayer=window.dataLayer||[];
+window.dataLayer.push({event:'commercial_form_submit_intent',event_category:'lead_generation',form_name:'demande_professionnelle',request_type:data.get('type')});
+window.location.href='mailto:mawasschoolrelationclient@gmail.com?'+params.toString();
+});
+})();
+</script>
+<script src="/assets/js/mawa-tracking.js" defer></script>
+</body>
+</html>
