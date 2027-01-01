@@ -6,7 +6,7 @@
 <title>Demande professionnelle | Mawa Ndiaye</title>
 <meta name="description" content="Présentez votre demande de conseil, formation, étude de marché, intervention ou partenariat à Mawa Ndiaye.">
 <link rel="canonical" href="https://mawandiayealt.github.io/demande-professionnelle.html">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="noindex,follow">
 <style>
 :root{--green:#0F4C3A;--orange:#D9772B;--cream:#FAF4EB;--ink:#2C2C2C;--line:#E0D5C0}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 Arial,sans-serif}
@@ -43,7 +43,7 @@ button{border:0;border-radius:7px;background:var(--green);color:white;padding:13
 <label class="consent"><input type="checkbox" id="consent" required><span>J'accepte que les informations saisies soient utilisées pour répondre à ma demande professionnelle. *</span></label>
 <button type="submit">Continuer vers l’envoi de ma demande →</button>
 <div id="sendOptions" class="notice" role="status" hidden><strong>Votre demande est prête.</strong><p>Choisissez votre canal d’envoi. Votre demande ne sera transmise qu’après votre validation.</p><p><a id="emailSend" href="#" style="display:inline-block;margin:6px 8px 0 0;background:var(--green);color:#fff;padding:10px 14px;border-radius:6px;text-decoration:none;font-weight:700">Envoyer par e-mail</a><a id="whatsappSend" href="#" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin:6px 0 0;background:#168b48;color:#fff;padding:10px 14px;border-radius:6px;text-decoration:none;font-weight:700">Envoyer par WhatsApp</a></p></div>
-<p class="note">Les champs marqués d'un * sont obligatoires.</p>
+<p class="note">Les champs marqués d'un * sont obligatoires. Consultez notre <a href="/confidentialite.html">notice de confidentialité</a>.</p>
 <div class="notice" role="note">Après validation du formulaire, vous pourrez choisir l'envoi par e-mail ou par WhatsApp. L'envoi n'est effectif qu'après validation dans le canal choisi. Aucun stockage automatique côté site n'est activé.</div>
 </form>
 </section>
@@ -84,7 +84,7 @@ data.get('message'),
 ].join('\n');
 params.set('body',body);
 window.dataLayer=window.dataLayer||[];
-window.dataLayer.push({event:'commercial_form_submit_intent',event_category:'lead_generation',form_name:'demande_professionnelle',request_type:data.get('type'),utm_source:attribution.source,utm_medium:attribution.medium,utm_campaign:attribution.campaign});
+window.dataLayer.push({event:'commercial_form_ready',event_category:'lead_generation',form_name:'demande_professionnelle',request_type:data.get('type'),utm_source:attribution.source,utm_medium:attribution.medium,utm_campaign:attribution.campaign});
 var mailto='mailto:mawasschoolrelationclient@gmail.com?'+params.toString();
 var emailLink=document.getElementById('emailSend');
 var whatsappLink=document.getElementById('whatsappSend');
