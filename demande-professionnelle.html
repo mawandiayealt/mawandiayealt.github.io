@@ -44,7 +44,6 @@ button{border:0;border-radius:7px;background:var(--green);color:white;padding:13
 <button type="submit">Continuer vers l’envoi de ma demande →</button>
 <div id="sendOptions" class="notice" role="status" aria-live="polite" hidden><strong>Votre demande est prête.</strong><p>Choisissez votre canal. Votre application de messagerie s’ouvrira avec le message prérempli : vérifiez-le puis appuyez sur « Envoyer ». Le site ne transmet ni n’enregistre lui-même votre demande.</p><p><a id="emailSend" href="#" style="display:inline-block;margin:6px 8px 0 0;background:var(--green);color:#fff;padding:10px 14px;border-radius:6px;text-decoration:none;font-weight:700">Envoyer par e-mail</a><a id="whatsappSend" href="#" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin:6px 0 0;background:#168b48;color:#fff;padding:10px 14px;border-radius:6px;text-decoration:none;font-weight:700">Envoyer par WhatsApp</a></p></div>
 <p class="note">Les champs marqués d'un * sont obligatoires. Consultez notre <a href="/confidentialite.html">notice de confidentialité</a>.</p>
-<div class="notice" role="note">Après validation du formulaire, vous pourrez choisir l'envoi par e-mail ou par WhatsApp. L'envoi n'est effectif qu'après validation dans le canal choisi. Aucun stockage automatique côté site n'est activé.</div>
 </form>
 </section>
 <a class="back" href="/#contact">Retour aux contacts</a>
@@ -72,6 +71,10 @@ if(data.get('website'))return;
 var query=new URLSearchParams(window.location.search);
 var attribution={source:query.get('utm_source')||'',medium:query.get('utm_medium')||'',campaign:query.get('utm_campaign')||'',content:query.get('utm_content')||'',term:query.get('utm_term')||''};
 var subject='Demande professionnelle - '+data.get('type');
+var pageUrl=new URL(window.location.href);
+var originPage=pageUrl.origin+pageUrl.pathname;
+var referrer='Accès direct';
+if(document.referrer){try{var refUrl=new URL(document.referrer);referrer=refUrl.origin+refUrl.pathname;}catch(error){referrer='Non disponible';}}
 var body=[
 'Nouvelle demande professionnelle depuis le site Mawa Ndiaye',
 '',
@@ -84,8 +87,8 @@ var body=[
 'Message :',
 data.get('message'),
 '',
-'Page d’origine : '+window.location.href,
-'Référent : '+(document.referrer||'Accès direct'),
+'Page d’origine : '+originPage,
+'Référent : '+referrer,
 'UTM source : '+(attribution.source||'Non renseigné'),
 'UTM medium : '+(attribution.medium||'Non renseigné'),
 'UTM campaign : '+(attribution.campaign||'Non renseigné'),
