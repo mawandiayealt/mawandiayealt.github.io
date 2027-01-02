@@ -28,7 +28,7 @@ button{border:0;border-radius:7px;background:var(--green);color:white;padding:13
 <main>
 <div class="eyebrow">Entreprises · Institutions · Partenaires</div>
 <h1>Présentez votre demande professionnelle</h1>
-<p class="intro">Conseil, formation, étude de marché, intervention ou partenariat : donnez-nous quelques éléments pour comprendre votre besoin et orienter le premier échange.</p>
+<p class="intro" id="formIntro">Conseil, formation, étude de marché, intervention ou partenariat : donnez-nous quelques éléments pour comprendre votre besoin et orienter le premier échange. Vous pourrez ensuite choisir vous-même le canal d’envoi.</p>
 <section class="panel">
 <form id="businessRequest">
 <div class="field" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;"><label for="website">Ne pas remplir</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
@@ -52,6 +52,18 @@ button{border:0;border-radius:7px;background:var(--green);color:white;padding:13
 <script>
 (function(){
 var form=document.getElementById('businessRequest');
+var paramsIn=new URLSearchParams(window.location.search);
+var profile=paramsIn.get('profil')||'';
+var profileText={
+ entreprise:'Vous représentez une entreprise. Précisez votre enjeu, le contexte et le résultat attendu afin de faciliter un premier échange ciblé.',
+ institution:'Vous représentez une institution. Indiquez le cadre de votre demande, le public concerné et le type d’intervention ou de collaboration envisagé.',
+ partenaire:'Vous proposez un partenariat. Présentez les organisations concernées, l’objectif commun et les modalités de collaboration que vous souhaitez explorer.'
+};
+var intro=document.getElementById('formIntro');
+if(profileText[profile]&&intro)intro.textContent=profileText[profile]+' Vous pourrez ensuite choisir vous-même le canal d’envoi.';
+var suggestedType={entreprise:'Conseil / accompagnement',institution:'Conférence / intervention',partenaire:'Partenariat'};
+var typeSelect=document.getElementById('type');
+if(suggestedType[profile]&&typeSelect)typeSelect.value=suggestedType[profile];
 form.addEventListener('submit',function(e){
 e.preventDefault();
 if(!form.reportValidity())return;
