@@ -42,7 +42,7 @@ button{border:0;border-radius:7px;background:var(--green);color:white;padding:13
 </div>
 <label class="consent"><input type="checkbox" id="consent" required><span>J'accepte que les informations saisies soient utilisées pour répondre à ma demande professionnelle. *</span></label>
 <button type="submit">Continuer vers l’envoi de ma demande →</button>
-<div id="sendOptions" class="notice" role="status" hidden><strong>Votre demande est prête.</strong><p>Choisissez votre canal d’envoi. Votre demande ne sera transmise qu’après votre validation.</p><p><a id="emailSend" href="#" style="display:inline-block;margin:6px 8px 0 0;background:var(--green);color:#fff;padding:10px 14px;border-radius:6px;text-decoration:none;font-weight:700">Envoyer par e-mail</a><a id="whatsappSend" href="#" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin:6px 0 0;background:#168b48;color:#fff;padding:10px 14px;border-radius:6px;text-decoration:none;font-weight:700">Envoyer par WhatsApp</a></p></div>
+<div id="sendOptions" class="notice" role="status" aria-live="polite" hidden><strong>Votre demande est prête.</strong><p>Choisissez votre canal. Votre application de messagerie s’ouvrira avec le message prérempli : vérifiez-le puis appuyez sur « Envoyer ». Le site ne transmet ni n’enregistre lui-même votre demande.</p><p><a id="emailSend" href="#" style="display:inline-block;margin:6px 8px 0 0;background:var(--green);color:#fff;padding:10px 14px;border-radius:6px;text-decoration:none;font-weight:700">Envoyer par e-mail</a><a id="whatsappSend" href="#" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin:6px 0 0;background:#168b48;color:#fff;padding:10px 14px;border-radius:6px;text-decoration:none;font-weight:700">Envoyer par WhatsApp</a></p></div>
 <p class="note">Les champs marqués d'un * sont obligatoires. Consultez notre <a href="/confidentialite.html">notice de confidentialité</a>.</p>
 <div class="notice" role="note">Après validation du formulaire, vous pourrez choisir l'envoi par e-mail ou par WhatsApp. L'envoi n'est effectif qu'après validation dans le canal choisi. Aucun stockage automatique côté site n'est activé.</div>
 </form>
@@ -71,8 +71,7 @@ var data=new FormData(form);
 if(data.get('website'))return;
 var query=new URLSearchParams(window.location.search);
 var attribution={source:query.get('utm_source')||'',medium:query.get('utm_medium')||'',campaign:query.get('utm_campaign')||'',content:query.get('utm_content')||'',term:query.get('utm_term')||''};
-var params=new URLSearchParams();
-params.set('subject','Demande professionnelle - '+data.get('type'));
+var subject='Demande professionnelle - '+data.get('type');
 var body=[
 'Nouvelle demande professionnelle depuis le site Mawa Ndiaye',
 '',
@@ -93,11 +92,9 @@ data.get('message'),
 'UTM content : '+(attribution.content||'Non renseigné'),
 'UTM term : '+(attribution.term||'Non renseigné'),
 'Consentement : donné via le formulaire'
-].join('\n');
-params.set('body',body);
-window.dataLayer=window.dataLayer||[];
+].join('\n');window.dataLayer=window.dataLayer||[];
 window.dataLayer.push({event:'commercial_form_ready',event_category:'lead_generation',form_name:'demande_professionnelle',request_type:data.get('type'),utm_source:attribution.source,utm_medium:attribution.medium,utm_campaign:attribution.campaign});
-var mailto='mailto:mawasschoolrelationclient@gmail.com?'+params.toString();
+var mailto='mailto:mawasschoolrelationclient@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 var emailLink=document.getElementById('emailSend');
 var whatsappLink=document.getElementById('whatsappSend');
 emailLink.href=mailto;
